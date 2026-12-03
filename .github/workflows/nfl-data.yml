@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   nfl-data:
-    uses: bborchardt/fuadmflsite/.github/workflows/nfl-data.yml@master
+    uses: bborchardt/fuadmflsite/.github/workflows/nfl-data.yml@nfl-contracts
     with:
       dry_run: ${{ inputs.dry_run == true }}
+      code_ref: nfl-contracts
