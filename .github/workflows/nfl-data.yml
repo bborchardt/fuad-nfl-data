@@ -1,0 +1,31 @@
+# Publishes the NFL data to this repository's Pages every morning, after nflverse's update, with
+# bborchardt/fuadmflsite's code (its docs/design.md: NFL data). A failed run emails this repository's
+# owner, and the hub keeps what it had.
+name: NFL data
+
+on:
+  schedule:
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: read and check everything, publish nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  nfl-data:
+    uses: bborchardt/fuadmflsite/.github/workflows/nfl-data.yml@nfl-contracts
+    with:
+      dry_run: ${{ inputs.dry_run == true }}
+      code_ref: nfl-contracts
